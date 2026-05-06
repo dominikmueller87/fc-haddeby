@@ -2,6 +2,7 @@
 
 import { motion } from 'framer-motion'
 import { useState } from 'react'
+import Spieltag from './components/Spieltag'
 
 export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false)
@@ -176,6 +177,7 @@ export default function Home() {
 
       </section>
       
+      <Spieltag/>
     </main>
   )
 }
