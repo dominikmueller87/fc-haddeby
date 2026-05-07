@@ -1,119 +1,859 @@
 @import "tailwindcss";
 
-:root {
-  --navy: #042755;
-  --gold: #DD9F1E;
-  --bg-dark: #030d1a;
+/* ==========================================================================
+   Design Tokens
+   --------------------------------------------------------------------------
+   Verbindliche Quelle: docs/design-system.md
+   Hex-Werte und feste Pixelmasse erscheinen ausschliesslich in dieser Datei.
+   ========================================================================== */
+
+@theme {
+  /* === Farben ============================================================ */
+  --color-navy:           #042755;
+  --color-navy-deep:      #021838;
+  --color-navy-elevated:  #0A3268;
+  --color-gold:           #DD9F1E;
+  --color-gold-hover:     #E8AE36;
+
+  --color-text:           #FFFFFF;
+  --color-text-muted:     #B8C4D6;
+  --color-text-subtle:    #6B7A92;
+
+  --color-border:         #1A3D6E;
+  --color-border-strong:  #2A5290;
+
+  /* === Schriftfamilien ================================================== */
+  --font-display: var(--font-anton), "Bebas Neue", Impact, sans-serif;
+  --font-body:    var(--font-inter), "Inter Tight", "Inter", system-ui, sans-serif;
+  --font-mono:    "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Tailwind erwartet --font-sans als Default-Body */
+  --font-sans: var(--font-body);
+
+  /* === Typografische Skala — exakt sechs Groessen ====================== */
+  /* clamp(min, fluid, max) — alle in rem, keine Pixel im Code             */
+  --text-hero:    clamp(3.5rem, 6vw + 1rem, 6rem);      /* 56 -> 96 */
+  --text-h2:      clamp(2.25rem, 2.5vw + 1rem, 3rem);   /* 36 -> 48 */
+  --text-h3:      clamp(1.25rem, 0.5vw + 1rem, 1.5rem); /* 20 -> 24 */
+  --text-body:    1.0625rem;                             /* 17 */
+  --text-small:   0.875rem;                              /* 14 */
+  --text-eyebrow: 0.75rem;                               /* 12 */
+
+  /* Line-Heights je Token (in Tailwind v4 als --text-X--line-height) */
+  --text-hero--line-height:    0.95;
+  --text-h2--line-height:      1.05;
+  --text-h3--line-height:      1.2;
+  --text-body--line-height:    1.6;
+  --text-small--line-height:   1.5;
+  --text-eyebrow--line-height: 1.2;
+
+  /* Mobile Body bleibt 16px — handhaben wir per Media-Query unten         */
+
+  /* === Tracking ========================================================= */
+  --tracking-display: -0.02em;
+  --tracking-eyebrow: 0.12em;
+  --tracking-button:  0.08em;
+  --tracking-nav:     0.1em;
+
+  /* === Spacing — die 8-Punkt-Skala ====================================== */
+  /* Namen mit s-Praefix kollidieren nicht mit Tailwinds default p-1, p-2  */
+  --spacing-s1: 0.5rem;   /*   8 */
+  --spacing-s2: 1rem;     /*  16 */
+  --spacing-s3: 1.5rem;   /*  24 */
+  --spacing-s4: 2rem;     /*  32 */
+  --spacing-s5: 3rem;     /*  48 */
+  --spacing-s6: 4rem;     /*  64 */
+  --spacing-s7: 6rem;     /*  96 */
+  --spacing-s8: 8rem;     /* 128 */
+
+  /* === Container ======================================================== */
+  --container-page:    80rem;     /* 1280 */
+  --container-narrow:  45rem;     /*  720 */
+
+  /* === Header =========================================================== */
+  --height-header: 4.5rem;        /*  72 */
+
+  /* === Radien =========================================================== */
+  --radius-card:    4px;
+  --radius-control: 4px;
+  --radius-pill:    9999px;
+
+  /* === Bewegung ========================================================= */
+  --duration-base: 200ms;
+  --ease-base:     cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* === Schatten & Glow ================================================== */
+  --shadow-card:        0 1px 0 0 rgba(255, 255, 255, 0.04) inset,
+                        0 12px 32px -16px rgba(0, 0, 0, 0.6);
+  --shadow-card-hover:  0 1px 0 0 rgba(255, 255, 255, 0.08) inset,
+                        0 18px 44px -18px rgba(0, 0, 0, 0.7),
+                        0 0 0 1px rgba(221, 159, 30, 0.0);
+  --shadow-gold-glow:   0 0 0 1px rgba(221, 159, 30, 0.35),
+                        0 18px 48px -20px rgba(221, 159, 30, 0.25),
+                        0 1px 0 0 rgba(255, 255, 255, 0.08) inset;
+  --shadow-focus-ring:  0 0 0 2px var(--color-navy-deep),
+                        0 0 0 4px var(--color-gold);
 }
 
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+/* ==========================================================================
+   Base Layer
+   ========================================================================== */
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    /* Ein Sticky-Header mit fester Hoehe braucht passenden Anchor-Offset */
+    scroll-padding-top: var(--height-header);
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--color-navy);
+    color: var(--color-text);
+    font-family: var(--font-body);
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  /* Mobile-Body laut Skala 16px, Desktop 17px — siehe design-system.md */
+  @media (max-width: 47.9375rem) {
+    body {
+      font-size: 1rem;
+    }
+  }
+
+  ::selection {
+    background-color: var(--color-gold);
+    color: var(--color-navy-deep);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    margin: 0;
+    font-weight: 700;
+  }
+
+  p {
+    margin: 0;
+  }
+
+  button {
+    font: inherit;
+  }
+
+  /* Tastatur-Fokus sichtbar — nur fuer Keyboard-User dank :focus-visible. */
+  :focus-visible {
+    outline: none;
+    box-shadow: var(--shadow-focus-ring);
+    border-radius: var(--radius-control);
+  }
+
+  /* Reduced-Motion: alle dekorativen Bewegungen drosseln. */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
 }
 
-html {
-  scroll-behavior: smooth;
+/* ==========================================================================
+   Skip-Link — fuer Screenreader/Keyboard-Nutzer
+   ========================================================================== */
+.skip-link {
+  position: absolute;
+  top: var(--spacing-s2);
+  left: var(--spacing-s2);
+  padding: var(--spacing-s1) var(--spacing-s3);
+  background: var(--color-gold);
+  color: var(--color-navy-deep);
+  font-family: var(--font-body);
+  font-size: var(--text-small);
+  font-weight: 600;
+  letter-spacing: var(--tracking-button);
+  text-transform: uppercase;
+  border-radius: var(--radius-control);
+  z-index: 100;
+  transform: translateY(-200%);
+  transition: transform var(--duration-base) var(--ease-base);
 }
 
-body {
-  background-color: #030d1a;
-  color: #ffffff;
-  font-family: var(--font-inter), -apple-system, sans-serif;
-  overflow-x: hidden;
+.skip-link:focus {
+  transform: translateY(0);
 }
 
-.font-display {
-  font-family: var(--font-anton), Impact, sans-serif;
-  letter-spacing: 0.01em;
+/* ==========================================================================
+   Komponenten — bauen ausschliesslich auf Tokens auf
+   ========================================================================== */
+
+/* Display-Headlines (H1/H2) erhalten typografische Standardwerte ---------- */
+.heading-hero {
+  font-family: var(--font-display);
+  font-size: var(--text-hero);
+  line-height: var(--text-hero--line-height);
+  letter-spacing: var(--tracking-display);
+  text-transform: none;
 }
 
-::selection {
-  background-color: #DD9F1E;
-  color: #030d1a;
+.heading-h2 {
+  font-family: var(--font-display);
+  font-size: var(--text-h2);
+  line-height: var(--text-h2--line-height);
+  letter-spacing: var(--tracking-display);
+  text-transform: none;
+}
+
+.heading-h3 {
+  font-family: var(--font-body);
+  font-size: var(--text-h3);
+  line-height: var(--text-h3--line-height);
+  font-weight: 600;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-s2);
+  font-size: var(--text-eyebrow);
+  line-height: var(--text-eyebrow--line-height);
+  letter-spacing: var(--tracking-eyebrow);
+  text-transform: uppercase;
+  font-weight: 600;
+  color: var(--color-gold);
+}
+
+/* Goldpunkt vor dem Eyebrow — feiner Akzent fuer Hierarchie */
+.eyebrow::before {
+  content: "";
+  width: 0.375rem;
+  height: 0.375rem;
+  border-radius: 9999px;
+  background: var(--color-gold);
+  flex-shrink: 0;
+}
+
+/* Subtile Eyebrow-Variante ohne Gold — fuer Sektionen mit goldener Aktion */
+.eyebrow-subtle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-s2);
+  font-size: var(--text-eyebrow);
+  line-height: var(--text-eyebrow--line-height);
+  letter-spacing: var(--tracking-eyebrow);
+  text-transform: uppercase;
+  font-weight: 600;
+  color: var(--color-text-subtle);
+}
+
+.eyebrow-subtle::before {
+  content: "";
+  width: 0.375rem;
+  height: 0.375rem;
+  border-radius: 9999px;
+  background: var(--color-text-subtle);
+  flex-shrink: 0;
+}
+
+.text-body {
+  font-size: var(--text-body);
+  line-height: var(--text-body--line-height);
+  color: var(--color-text-muted);
+}
+
+.text-small {
+  font-size: var(--text-small);
+  line-height: var(--text-small--line-height);
+  color: var(--color-text-muted);
+}
+
+/* Buttons — drei Varianten, alle mit identischem Padding ------------------ */
+.btn-primary,
+.btn-secondary,
+.btn-tertiary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-s1);
+  font-family: var(--font-body);
+  font-size: var(--text-small);
+  font-weight: 600;
+  letter-spacing: var(--tracking-button);
+  text-transform: uppercase;
+  border-radius: var(--radius-control);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background var(--duration-base) var(--ease-base),
+              border-color var(--duration-base) var(--ease-base),
+              color var(--duration-base) var(--ease-base);
+  text-decoration: none;
+}
+
+.btn-primary,
+.btn-secondary {
+  padding: var(--spacing-s2) var(--spacing-s4);
+  border: 1px solid transparent;
 }
 
 .btn-primary {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  padding: 14px 20px;
-  background: #DD9F1E;
-  color: #030d1a;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  cursor: pointer;
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  overflow: hidden;
-  border: 1px solid #DD9F1E;
-  white-space: nowrap;
+  background: var(--color-gold);
+  color: var(--color-navy-deep);
+  box-shadow: 0 1px 0 0 rgba(255, 255, 255, 0.25) inset,
+              0 8px 20px -10px rgba(221, 159, 30, 0.45);
 }
 
 .btn-primary:hover {
-  background: #E8B040;
-  transform: translateY(-2px);
-  box-shadow: 0 10px 30px -10px rgba(221, 159, 30, 0.6);
+  background: var(--color-gold-hover);
+  box-shadow: 0 1px 0 0 rgba(255, 255, 255, 0.3) inset,
+              0 12px 28px -10px rgba(221, 159, 30, 0.55);
 }
 
-.btn-primary::after {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: -100%;
-  width: 100%;
-  height: 100%;
-  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
-  transition: left 0.6s;
-}
-
-.btn-primary:hover::after {
-  left: 100%;
+.btn-primary:disabled,
+.btn-secondary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
 }
 
 .btn-secondary {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  padding: 14px 20px;
   background: transparent;
-  color: #DD9F1E;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  cursor: pointer;
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  border: 1px solid rgba(221, 159, 30, 0.4);
-  backdrop-filter: blur(8px);
-  background-color: rgba(3, 13, 26, 0.3);
-  white-space: nowrap;
+  color: var(--color-text);
+  border-color: var(--color-border-strong);
 }
 
 .btn-secondary:hover {
-  border-color: #DD9F1E;
-  background-color: rgba(221, 159, 30, 0.08);
-  transform: translateY(-2px);
+  border-color: var(--color-gold);
+}
+
+.btn-tertiary {
+  padding: 0;
+  background: none;
+  border: none;
+  color: var(--color-gold);
+}
+
+.btn-tertiary::after {
+  content: " \2192";
+}
+
+.btn-tertiary:hover {
+  color: var(--color-gold-hover);
 }
 
 .btn-arrow {
   display: inline-block;
-  transition: transform 0.3s;
+  transition: transform var(--duration-base) var(--ease-base);
 }
 
 .btn-primary:hover .btn-arrow,
 .btn-secondary:hover .btn-arrow {
-  transform: translateX(4px);
+  transform: translateX(0.25rem);
 }
 
-@media (max-width: 640px) {
-  .btn-primary, .btn-secondary {
+@media (max-width: 39.9375rem) {
+  .btn-primary,
+  .btn-secondary {
     width: 100%;
-    padding: 16px 24px;
   }
+}
+
+/* Card-Standard — exakt EIN Kartenstil ------------------------------------ */
+.card {
+  position: relative;
+  background:
+    linear-gradient(180deg,
+      rgba(255, 255, 255, 0.025) 0%,
+      rgba(255, 255, 255, 0) 30%),
+    var(--color-navy-elevated);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  padding: var(--spacing-s4);
+  box-shadow: var(--shadow-card);
+  transition: border-color var(--duration-base) var(--ease-base),
+              transform var(--duration-base) var(--ease-base),
+              box-shadow var(--duration-base) var(--ease-base);
+}
+
+.card:hover {
+  border-color: var(--color-gold);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-gold-glow);
+}
+
+/* Card als interaktives Element (Anchor/Button) erhaelt cursor */
+a.card,
+button.card,
+.card[role="button"] {
+  cursor: pointer;
+  text-decoration: none;
+}
+
+/* Card-Variante: featured (Hauptpartner, Hero-Card) — minimaler Goldakzent */
+.card-featured {
+  border-color: var(--color-border-strong);
+  background:
+    linear-gradient(180deg,
+      rgba(221, 159, 30, 0.05) 0%,
+      rgba(221, 159, 30, 0) 40%),
+    var(--color-navy-elevated);
+}
+
+/* Stat-Block: Card-Variante fuer Zahlen ---------------------------------- */
+.stat-value {
+  font-family: var(--font-mono);
+  color: var(--color-gold);
+  font-size: var(--text-h2);
+  line-height: 1;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.stat-label {
+  font-size: var(--text-eyebrow);
+  letter-spacing: var(--tracking-eyebrow);
+  text-transform: uppercase;
+  color: var(--color-text-subtle);
+  font-weight: 600;
+}
+
+/* Sektion-Layouts --------------------------------------------------------- */
+.section-pad {
+  padding-top: var(--spacing-s7);
+  padding-bottom: var(--spacing-s7);
+}
+
+@media (max-width: 47.9375rem) {
+  .section-pad {
+    padding-top: var(--spacing-s6);
+    padding-bottom: var(--spacing-s6);
+  }
+}
+
+.section-pad-hero {
+  padding-top: var(--spacing-s8);
+  padding-bottom: var(--spacing-s8);
+}
+
+@media (max-width: 47.9375rem) {
+  .section-pad-hero {
+    padding-top: var(--spacing-s7);
+    padding-bottom: var(--spacing-s7);
+  }
+}
+
+.container-page {
+  width: 100%;
+  max-width: var(--container-page);
+  margin-inline: auto;
+  padding-inline: var(--spacing-s5);
+}
+
+@media (max-width: 47.9375rem) {
+  .container-page {
+    padding-inline: var(--spacing-s3);
+  }
+}
+
+.container-narrow {
+  width: 100%;
+  max-width: var(--container-narrow);
+  margin-inline: auto;
+  padding-inline: var(--spacing-s5);
+}
+
+/* Header ------------------------------------------------------------------ */
+.site-header {
+  position: sticky;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  height: var(--height-header);
+  background: rgba(4, 39, 85, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.site-header-inner {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-s4);
+}
+
+.nav-link {
+  font-family: var(--font-body);
+  font-size: var(--text-small);
+  font-weight: 500;
+  letter-spacing: var(--tracking-nav);
+  text-transform: uppercase;
+  color: var(--color-text);
+  text-decoration: none;
+  position: relative;
+  transition: color var(--duration-base) var(--ease-base);
+}
+
+.nav-link:hover {
+  color: var(--color-gold);
+}
+
+.nav-link[data-active="true"] {
+  color: var(--color-gold);
+}
+
+.nav-link[data-active="true"]::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(var(--spacing-s2) * -1);
+  height: 2px;
+  background: var(--color-gold);
+}
+
+.mobile-menu {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: var(--height-header);
+  bottom: 0;
+  background:
+    radial-gradient(ellipse 80% 60% at 100% 0%,
+      rgba(221, 159, 30, 0.08), transparent 60%),
+    var(--color-navy-deep);
+  transition: opacity var(--duration-base) var(--ease-base);
+  overflow-y: auto;
+}
+
+.mobile-menu .nav-link-mobile {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 5vw + 1rem, 2.5rem);
+  letter-spacing: var(--tracking-display);
+  color: var(--color-text);
+  text-decoration: none;
+  text-transform: none;
+  transition: color var(--duration-base) var(--ease-base);
+}
+
+.mobile-menu .nav-link-mobile:hover,
+.mobile-menu .nav-link-mobile[data-active="true"] {
+  color: var(--color-gold);
+}
+
+/* Hero-Bereich ------------------------------------------------------------ */
+.hero-headline {
+  font-family: var(--font-display);
+  font-size: var(--text-hero);
+  line-height: var(--text-hero--line-height);
+  letter-spacing: var(--tracking-display);
+  color: var(--color-text);
+  text-shadow: 0 1.125rem 3rem rgba(2, 24, 56, 0.55);
+}
+
+/* Mit Sticky-Header endet die nutzbare Hoehe einer Hero-Sektion bei
+   100dvh minus Header-Hoehe. Vermeidet Overlap. */
+.hero-min-h {
+  min-height: calc(100dvh - var(--height-header));
+}
+
+/* Tab-Pill (Mannschaftsfilter, Filter-Reihen) ----------------------------- */
+.tab-pill {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--font-body);
+  font-size: var(--text-small);
+  font-weight: 600;
+  letter-spacing: var(--tracking-button);
+  text-transform: uppercase;
+  padding: var(--spacing-s1) var(--spacing-s3);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-control);
+  background: transparent;
+  color: var(--color-text);
+  cursor: pointer;
+  transition: background var(--duration-base) var(--ease-base),
+              border-color var(--duration-base) var(--ease-base),
+              color var(--duration-base) var(--ease-base);
+}
+
+.tab-pill:hover {
+  border-color: var(--color-gold);
+}
+
+.tab-pill[data-active="true"] {
+  background: var(--color-gold);
+  border-color: var(--color-gold);
+  color: var(--color-navy-deep);
+}
+
+/* Timeline-Linie ---------------------------------------------------------- */
+.timeline-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0.4375rem;
+  height: 1px;
+  background: var(--color-border);
+}
+
+.timeline-dot {
+  display: block;
+  width: 0.875rem;
+  height: 0.875rem;
+  border-radius: 9999px;
+  border: 1px solid var(--color-border-strong);
+  background: var(--color-navy-deep);
+  transition: border-color var(--duration-base) var(--ease-base),
+              background var(--duration-base) var(--ease-base);
+}
+
+.timeline-dot[data-active="true"] {
+  background: var(--color-gold);
+  border-color: var(--color-gold);
+}
+
+/* Progress-Bar fuer Foerderprojekte --------------------------------------- */
+.progress-track {
+  height: 0.5rem;
+  border-radius: 9999px;
+  background: var(--color-navy-deep);
+  border: 1px solid var(--color-border);
+  overflow: hidden;
+  position: relative;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg,
+    var(--color-gold) 0%,
+    var(--color-gold-hover) 100%);
+  box-shadow: 0 0 12px -2px rgba(221, 159, 30, 0.55);
+  border-radius: 9999px;
+}
+
+/* Avatar / Monogramm — gemeinsamer Look fuer Spieler/Trainer/Sponsoren ---- */
+.avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background:
+    radial-gradient(circle at 30% 30%, rgba(221, 159, 30, 0.18), transparent 60%),
+    var(--color-navy-deep);
+  border: 1px solid var(--color-border-strong);
+  color: var(--color-gold);
+  font-family: var(--font-display);
+  letter-spacing: 0;
+  text-transform: uppercase;
+  user-select: none;
+}
+
+.avatar-sm { width: 2.5rem;  height: 2.5rem;  border-radius: 9999px; font-size: 0.9375rem; }
+.avatar-md { width: 3.5rem;  height: 3.5rem;  border-radius: 9999px; font-size: var(--text-h3); }
+.avatar-lg { width: 4.5rem;  height: 4.5rem;  border-radius: 9999px; font-size: var(--text-h3); }
+
+/* Quadratische Variante fuer Sponsor-Monogramme */
+.avatar-square-md { width: 3.5rem; height: 3.5rem; border-radius: var(--radius-card); font-size: var(--text-h3); }
+.avatar-square-lg { width: 4.5rem; height: 4.5rem; border-radius: var(--radius-card); font-size: var(--text-h3); }
+
+/* Status-Pill — kleine Indikatoren (aktiv, Sieg, Heimspiel) -------------- */
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-s1);
+  font-size: var(--text-eyebrow);
+  line-height: 1;
+  letter-spacing: var(--tracking-eyebrow);
+  text-transform: uppercase;
+  font-weight: 600;
+  padding: 0.375rem 0.625rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--color-border-strong);
+  color: var(--color-text-muted);
+  background: transparent;
+  white-space: nowrap;
+}
+
+.status-pill::before {
+  content: "";
+  width: 0.375rem;
+  height: 0.375rem;
+  border-radius: 9999px;
+  background: var(--color-text-subtle);
+  flex-shrink: 0;
+}
+
+.status-pill[data-tone="gold"] { border-color: var(--color-gold); color: var(--color-gold); }
+.status-pill[data-tone="gold"]::before { background: var(--color-gold); }
+
+.status-pill[data-tone="muted"] { color: var(--color-text-subtle); }
+.status-pill[data-tone="muted"]::before { background: var(--color-text-subtle); }
+
+.status-pill[data-tone="neutral"] { color: var(--color-text); }
+.status-pill[data-tone="neutral"]::before { background: var(--color-text-muted); }
+
+/* Badge — fuer Hauptpartner, Heimspiel-Marker, Featured ----------------- */
+.badge {
+  display: inline-block;
+  font-size: var(--text-eyebrow);
+  letter-spacing: var(--tracking-eyebrow);
+  text-transform: uppercase;
+  font-weight: 700;
+  padding: 0.375rem 0.625rem;
+  background: var(--color-gold);
+  color: var(--color-navy-deep);
+  border-radius: var(--radius-control);
+}
+
+/* Tabellen — vereinheitlicht ------------------------------------------- */
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.data-table thead th {
+  font-size: var(--text-eyebrow);
+  letter-spacing: var(--tracking-eyebrow);
+  text-transform: uppercase;
+  color: var(--color-text-subtle);
+  font-weight: 600;
+  padding: var(--spacing-s2) var(--spacing-s3);
+  border-bottom: 1px solid var(--color-border-strong);
+  background: transparent;
+}
+
+.data-table tbody td {
+  font-size: var(--text-small);
+  color: var(--color-text-muted);
+  padding: var(--spacing-s3);
+  border-bottom: 1px solid var(--color-border);
+  vertical-align: middle;
+}
+
+.data-table tbody tr {
+  transition: background var(--duration-base) var(--ease-base);
+}
+
+.data-table tbody tr:hover {
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.data-table tbody tr[data-highlight="true"] {
+  background: rgba(221, 159, 30, 0.07);
+}
+
+.data-table tbody tr[data-highlight="true"] td {
+  color: var(--color-text);
+}
+
+.data-table .col-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  white-space: nowrap;
+}
+
+/* Hairline-Trenner mit Goldpunkt — feiner Section-Rhythmus -------------- */
+.divider-dot {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-s2);
+}
+
+.divider-dot::before,
+.divider-dot::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--color-border);
+}
+
+.divider-dot span {
+  width: 0.375rem;
+  height: 0.375rem;
+  border-radius: 9999px;
+  background: var(--color-gold);
+  flex-shrink: 0;
+}
+
+/* Form-Steuerelemente ----------------------------------------------------- */
+.form-control {
+  width: 100%;
+  background: var(--color-navy);
+  color: var(--color-text);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-control);
+  padding: var(--spacing-s2) var(--spacing-s3);
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  line-height: var(--text-body--line-height);
+  transition: border-color var(--duration-base) var(--ease-base);
+}
+
+.form-control:focus {
+  outline: none;
+  border-color: var(--color-gold);
+}
+
+.form-control::placeholder {
+  color: var(--color-text-subtle);
+}
+
+select.form-control {
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: linear-gradient(45deg, transparent 50%, var(--color-text-subtle) 50%),
+                    linear-gradient(135deg, var(--color-text-subtle) 50%, transparent 50%);
+  background-position: calc(100% - 1.25rem) center, calc(100% - 0.875rem) center;
+  background-size: 0.375rem 0.375rem, 0.375rem 0.375rem;
+  background-repeat: no-repeat;
+  padding-right: var(--spacing-s5);
+}
+
+/* Subpage-Hero — feine Vignette fuer Tiefe ohne Foto -------------------- */
+.subhero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.subhero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(ellipse 60% 50% at 80% 0%,
+      rgba(221, 159, 30, 0.07),
+      transparent 60%),
+    radial-gradient(ellipse 80% 60% at 0% 100%,
+      rgba(10, 50, 104, 0.6),
+      transparent 60%);
+  pointer-events: none;
+}
+
+/* Equalizer-Animation (Spieltag-Banner) ----------------------------------- */
+@keyframes eq {
+  0%, 100% { transform: scaleY(0.4); }
+  50%      { transform: scaleY(1); }
+}
+
+.eq-bar {
+  width: 0.25rem;
+  background: var(--color-gold);
+  border-radius: 0.125rem;
+  transform-origin: bottom;
+  animation: eq 1s ease-in-out infinite;
 }

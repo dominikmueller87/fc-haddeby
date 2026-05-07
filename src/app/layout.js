@@ -1,5 +1,7 @@
 import { Inter, Anton } from "next/font/google";
 import "./globals.css";
+import Footer from "./components/Footer";
+import Navigation from "./components/Navigation";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -19,9 +21,11 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="de">
+    <html lang="de" data-scroll-behavior="smooth">
       <body className={`${inter.variable} ${anton.variable} antialiased`}>
+        <Navigation />
         {children}
+        <Footer />
       </body>
     </html>
   );
