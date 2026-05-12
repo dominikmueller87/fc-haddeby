@@ -27,6 +27,7 @@ export default function Navigation() {
 
   function closeMenu() {
     setMenuOpen(false)
+    setMenuPathname(null)
   }
 
   function toggleMenu() {
@@ -40,13 +41,33 @@ export default function Navigation() {
   }
 
   useEffect(() => {
-    if (menuVisible) {
-      document.body.style.overflow = 'hidden'
-    } else {
-      document.body.style.overflow = ''
+    if (!menuVisible) {
+      return undefined
     }
+
+    const previousOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+
     return () => {
-      document.body.style.overflow = ''
+      document.body.style.overflow = previousOverflow
+    }
+  }, [menuVisible])
+
+  useEffect(() => {
+    if (!menuVisible) {
+      return undefined
+    }
+
+    function handleKeyDown(event) {
+      if (event.key === 'Escape') {
+        setMenuOpen(false)
+        setMenuPathname(null)
+      }
+    }
+
+    document.addEventListener('keydown', handleKeyDown)
+    return () => {
+      document.removeEventListener('keydown', handleKeyDown)
     }
   }, [menuVisible])
 
