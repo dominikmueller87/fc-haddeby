@@ -23,7 +23,7 @@ export const metadata = {
     template: '%s | FC Haddeby 04',
   },
   description:
-    'Premium-Prototyp fuer den FC Haddeby 04: Spieltag, Mannschaften, Foerderer, Projekte, Verein und Kontakt.',
+    'FC Haddeby 04: Spieltag, Mannschaften, Foerderer, Projekte, Verein und Kontakt.',
   openGraph: {
     title: 'FC Haddeby 04',
     description: 'Fussball im Norden. Verwurzelt in Haithabu.',

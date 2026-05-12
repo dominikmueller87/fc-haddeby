@@ -1,6 +1,6 @@
 const title = 'Foerderer'
 const description =
-  'Partner, Foerderer und Sponsoring-Wege fuer den FC Haddeby 04 Prototyp.'
+  'Partner, Foerderer und Sponsoring-Wege fuer den FC Haddeby 04.'
 
 export const metadata = {
   title,

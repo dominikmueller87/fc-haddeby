@@ -1,6 +1,6 @@
 const title = 'Projekte'
 const description =
-  'Foerder-Projekte mit Fortschritt, Wirkung und abgeschlossenen Demo-Projekten.'
+  'Foerder-Projekte mit Fortschritt, Wirkung und abgeschlossenen Projekten.'
 
 export const metadata = {
   title,
