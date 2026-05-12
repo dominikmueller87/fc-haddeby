@@ -80,12 +80,12 @@ export default function Footer() {
           </p>
           <ul className="flex gap-s4">
             <li>
-              <Link href="#" className="text-small text-text-subtle hover:text-gold transition-colors">
+              <Link href="/impressum" className="text-small text-text-subtle hover:text-gold transition-colors">
                 Impressum
               </Link>
             </li>
             <li>
-              <Link href="#" className="text-small text-text-subtle hover:text-gold transition-colors">
+              <Link href="/datenschutz" className="text-small text-text-subtle hover:text-gold transition-colors">
                 Datenschutz
               </Link>
             </li>
