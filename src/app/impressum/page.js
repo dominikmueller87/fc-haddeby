@@ -1,7 +1,7 @@
 import { club } from '../../data/site'
 
 export const metadata = {
-  title: 'Impressum | FC Haddeby 04',
+  title: 'Impressum',
   description:
     'Prototypische Impressum-Seite fuer den FC Haddeby 04 mit Platzhaltern und Review-Hinweis.',
 }

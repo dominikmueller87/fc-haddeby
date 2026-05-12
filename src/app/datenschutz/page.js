@@ -1,5 +1,5 @@
 export const metadata = {
-  title: 'Datenschutz | FC Haddeby 04',
+  title: 'Datenschutz',
   description:
     'Prototypische Datenschutz-Seite fuer den FC Haddeby 04 mit Review-Hinweisen und Formularinfo.',
 }
