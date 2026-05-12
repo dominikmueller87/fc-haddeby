@@ -123,6 +123,8 @@ export default function Navigation() {
 
         <div
           id="mobile-menu"
+          aria-hidden={!menuVisible}
+          inert={!menuVisible ? true : undefined}
           className={`mobile-menu lg:hidden ${
             menuVisible ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
           }`}
