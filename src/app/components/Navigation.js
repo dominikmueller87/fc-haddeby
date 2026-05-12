@@ -34,10 +34,6 @@ export default function Navigation() {
     }
   }, [menuOpen])
 
-  useEffect(() => {
-    setMenuOpen(false)
-  }, [pathname])
-
   return (
     <>
       <a href="#main" className="skip-link">
