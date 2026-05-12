@@ -1,6 +1,14 @@
+const title = 'Projekte'
+const description =
+  'Foerder-Projekte mit Fortschritt, Wirkung und abgeschlossenen Demo-Projekten.'
+
 export const metadata = {
-  title: 'Projekte',
-  description: 'Foerder-Projekte mit Fortschritt, Wirkung und abgeschlossenen Demo-Projekten.',
+  title,
+  description,
+  openGraph: {
+    title,
+    description,
+  },
 }
 
 export default function ProjekteLayout({ children }) {

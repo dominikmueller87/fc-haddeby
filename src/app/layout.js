@@ -14,8 +14,10 @@ const anton = Anton({
   variable: "--font-anton",
 });
 
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000'
+
 export const metadata = {
-  metadataBase: new URL('https://fc-haddeby.example'),
+  metadataBase: new URL(siteUrl),
   title: {
     default: 'FC Haddeby 04 | Fussball im Norden',
     template: '%s | FC Haddeby 04',

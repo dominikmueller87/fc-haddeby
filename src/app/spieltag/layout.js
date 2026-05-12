@@ -1,6 +1,14 @@
+const title = 'Spieltag'
+const description =
+  'Naechstes Heimspiel, Anfahrt, Ergebnisse, Spielplan und Tabelle des FC Haddeby 04.'
+
 export const metadata = {
-  title: 'Spieltag',
-  description: 'Naechstes Heimspiel, Anfahrt, Ergebnisse, Spielplan und Tabelle des FC Haddeby 04.',
+  title,
+  description,
+  openGraph: {
+    title,
+    description,
+  },
 }
 
 export default function SpieltagLayout({ children }) {
