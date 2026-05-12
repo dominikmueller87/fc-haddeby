@@ -11,7 +11,7 @@ export default function ImpressumPage() {
     <main id="main">
       <section className="subhero section-pad-hero bg-navy border-t border-border">
         <div className="container-page">
-          <p className="eyebrow">Rechtliches · Prototyp</p>
+          <p className="eyebrow">Rechtliches - Prototyp</p>
           <h1 className="hero-headline text-text mt-s3">Impressum.</h1>
           <p className="text-body text-text-muted mt-s4 max-w-narrow">
             Diese Seite dient nur zur Prototype-Vorschau. Vor einem Live-Gang
@@ -42,7 +42,7 @@ export default function ImpressumPage() {
             <h2 className="heading-h3 text-text mt-s2">Noch keine finale Rechtsfassung.</h2>
             <p className="text-body text-text-muted mt-s3">
               Die hier gezeigten Inhalte sind als Platzhalter fuer die
-              prototype phase gedacht. Sie muessen vor dem echten Einsatz durch
+              Prototyp-Phase gedacht. Sie muessen vor dem echten Einsatz durch
               eine verantwortliche Stelle geprueft, vervollstaendigt und
               freigegeben werden.
             </p>

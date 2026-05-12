@@ -9,7 +9,7 @@ export default function DatenschutzPage() {
     <main id="main">
       <section className="subhero section-pad-hero bg-navy border-t border-border">
         <div className="container-page">
-          <p className="eyebrow">Datenschutz · Prototyp</p>
+          <p className="eyebrow">Datenschutz - Prototyp</p>
           <h1 className="hero-headline text-text mt-s3">Datenschutz.</h1>
           <p className="text-body text-text-muted mt-s4 max-w-narrow">
             Diese Seite beschreibt nur den Prototyp. Vor dem Live-Gang muessen
