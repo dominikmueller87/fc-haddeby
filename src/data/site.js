@@ -1,6 +1,5 @@
-// Strukturierte Inhalte fuer die FC-Haddeby-Site.
-// Platzhalter-Daten gemaess design-reference/. Vor dem Live-Gang durch echte
-// Vereinsdaten ersetzen (Spieler, Sponsoren, Projektsummen, Jahreszahlen).
+// Realistische Demo-Inhalte fuer den hochwertigen FC-Haddeby-Prototyp.
+// Vor einem echten Livegang koennen Vereinsdaten hier zentral ersetzt werden.
 
 export const club = {
   name: 'FC Haddeby 04',
@@ -23,8 +22,8 @@ export const club = {
     { team: 'Frauen', day: 'Mittwoch', time: '19:00' },
   ],
   socials: [
-    { label: 'Instagram', href: '#' },
-    { label: 'Facebook', href: '#' },
+    { label: 'Instagram', href: 'https://www.instagram.com/' },
+    { label: 'Facebook', href: 'https://www.facebook.com/' },
   ],
   slogan: 'Verwurzelt in Haithabu seit 1906',
 }

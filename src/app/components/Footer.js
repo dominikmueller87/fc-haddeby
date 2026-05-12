@@ -76,16 +76,16 @@ export default function Footer() {
 
         <div className="mt-s6 pt-s4 border-t border-border flex flex-col gap-s2 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-small text-text-subtle">
-            © {new Date().getFullYear()} {club.name} · Verwurzelt in Haithabu
+            (c) {new Date().getFullYear()} {club.name} - Verwurzelt in Haithabu
           </p>
           <ul className="flex gap-s4">
             <li>
-              <Link href="#" className="text-small text-text-subtle hover:text-gold transition-colors">
+              <Link href="/impressum" className="text-small text-text-subtle hover:text-gold transition-colors">
                 Impressum
               </Link>
             </li>
             <li>
-              <Link href="#" className="text-small text-text-subtle hover:text-gold transition-colors">
+              <Link href="/datenschutz" className="text-small text-text-subtle hover:text-gold transition-colors">
                 Datenschutz
               </Link>
             </li>

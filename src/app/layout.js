@@ -14,9 +14,23 @@ const anton = Anton({
   variable: "--font-anton",
 });
 
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000'
+
 export const metadata = {
-  title: "FC Haddeby 04",
-  description: "Fußball im Norden. Verwurzelt in Haithabu.",
+  metadataBase: new URL(siteUrl),
+  title: {
+    default: 'FC Haddeby 04 | Fussball im Norden',
+    template: '%s | FC Haddeby 04',
+  },
+  description:
+    'FC Haddeby 04: Spieltag, Mannschaften, Foerderer, Projekte, Verein und Kontakt.',
+  openGraph: {
+    title: 'FC Haddeby 04',
+    description: 'Fussball im Norden. Verwurzelt in Haithabu.',
+    siteName: 'FC Haddeby 04',
+    locale: 'de_DE',
+    type: 'website',
+  },
 };
 
 export default function RootLayout({ children }) {

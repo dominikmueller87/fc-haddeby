@@ -21,22 +21,55 @@ function isActive(pathname, href) {
 
 export default function Navigation() {
   const [menuOpen, setMenuOpen] = useState(false)
+  const [menuPathname, setMenuPathname] = useState(null)
   const pathname = usePathname()
+  const menuVisible = menuOpen && menuPathname === pathname
 
-  useEffect(() => {
-    if (menuOpen) {
-      document.body.style.overflow = 'hidden'
-    } else {
-      document.body.style.overflow = ''
-    }
-    return () => {
-      document.body.style.overflow = ''
-    }
-  }, [menuOpen])
-
-  useEffect(() => {
+  function closeMenu() {
     setMenuOpen(false)
-  }, [pathname])
+    setMenuPathname(null)
+  }
+
+  function toggleMenu() {
+    if (menuVisible) {
+      closeMenu()
+      return
+    }
+
+    setMenuPathname(pathname)
+    setMenuOpen(true)
+  }
+
+  useEffect(() => {
+    if (!menuVisible) {
+      return undefined
+    }
+
+    const previousOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+
+    return () => {
+      document.body.style.overflow = previousOverflow
+    }
+  }, [menuVisible])
+
+  useEffect(() => {
+    if (!menuVisible) {
+      return undefined
+    }
+
+    function handleKeyDown(event) {
+      if (event.key === 'Escape') {
+        setMenuOpen(false)
+        setMenuPathname(null)
+      }
+    }
+
+    document.addEventListener('keydown', handleKeyDown)
+    return () => {
+      document.removeEventListener('keydown', handleKeyDown)
+    }
+  }, [menuVisible])
 
   return (
     <>
@@ -47,6 +80,7 @@ export default function Navigation() {
         <div className="site-header-inner container-page">
           <Link
             href="/"
+            onClick={closeMenu}
             className="flex items-center gap-s2 text-text no-underline"
             aria-label="FC Haddeby 04 Startseite"
           >
@@ -84,25 +118,25 @@ export default function Navigation() {
           </nav>
 
           <button
-            onClick={() => setMenuOpen(!menuOpen)}
-            aria-label={menuOpen ? 'Menü schließen' : 'Menü öffnen'}
-            aria-expanded={menuOpen}
+            onClick={toggleMenu}
+            aria-label={menuVisible ? 'Menü schließen' : 'Menü öffnen'}
+            aria-expanded={menuVisible}
             aria-controls="mobile-menu"
             className="lg:hidden flex flex-col items-center justify-center gap-1 w-10 h-10 border border-border-strong rounded-control bg-transparent text-text cursor-pointer transition-colors hover:border-gold"
           >
             <span
               className={`block w-5 h-px bg-text transition-transform duration-200 ${
-                menuOpen ? 'translate-y-1 rotate-45' : ''
+                menuVisible ? 'translate-y-1 rotate-45' : ''
               }`}
             />
             <span
               className={`block w-5 h-px bg-text transition-opacity duration-200 ${
-                menuOpen ? 'opacity-0' : ''
+                menuVisible ? 'opacity-0' : ''
               }`}
             />
             <span
               className={`block w-5 h-px bg-text transition-transform duration-200 ${
-                menuOpen ? '-translate-y-1 -rotate-45' : ''
+                menuVisible ? '-translate-y-1 -rotate-45' : ''
               }`}
             />
           </button>
@@ -110,8 +144,10 @@ export default function Navigation() {
 
         <div
           id="mobile-menu"
+          aria-hidden={!menuVisible}
+          inert={!menuVisible ? true : undefined}
           className={`mobile-menu lg:hidden ${
-            menuOpen ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
+            menuVisible ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
           }`}
         >
           <div className="container-page py-s6 h-full flex flex-col">
@@ -122,7 +158,7 @@ export default function Navigation() {
                   <li key={item.label}>
                     <Link
                       href={item.href}
-                      onClick={() => setMenuOpen(false)}
+                      onClick={closeMenu}
                       className="nav-link-mobile"
                       data-active={active ? 'true' : 'false'}
                       aria-current={active ? 'page' : undefined}
